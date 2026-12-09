@@ -2,10 +2,6 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
-        <name>EvaluationOutcomeAssignment</name>
-        <label>EvaluationOutcomeAssignment</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>EvaluationOutcome</assignToReference>
             <operator>Assign</operator>
@@ -13,12 +9,12 @@
                 <booleanValue>true</booleanValue>
             </value>
         </assignmentItems>
-    </assignments>
-    <assignments>
-        <name>EvaluationOutcomeAssignmentFalse</name>
-        <label>EvaluationOutcomeAssignmentFalse</label>
+        <label>EvaluationOutcomeAssignment</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <name>EvaluationOutcomeAssignment</name>
+    </assignments>
+    <assignments>
         <assignmentItems>
             <assignToReference>EvaluationOutcome</assignToReference>
             <operator>Assign</operator>
@@ -26,19 +22,22 @@
                 <booleanValue>false</booleanValue>
             </value>
         </assignmentItems>
-    </assignments>
-    <decisions>
-        <name>ConditionBuilder</name>
-        <label>ConditionBuilder</label>
+        <label>EvaluationOutcomeAssignmentFalse</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <name>EvaluationOutcomeAssignmentFalse</name>
+    </assignments>
+    <decisions>
         <defaultConnector>
             <targetReference>EvaluationOutcomeAssignmentFalse</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>EvaluationOutcomeAssignmentFalse</defaultConnectorLabel>
+        <label>ConditionBuilder</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>ConditionBuilder</name>
         <rules>
-            <name>MatchAll</name>
-            <conditionLogic>(1 OR 2) AND 3</conditionLogic>
+            <conditionLogic>1 OR 2 OR AND 3</conditionLogic>
             <conditions>
                 <leftValueReference>myVariable_myEvent.Operation</leftValueReference>
                 <operator>EqualTo</operator>
@@ -64,6 +63,7 @@
                 <targetReference>EvaluationOutcomeAssignment</targetReference>
             </connector>
             <label>MatchAll</label>
+            <name>MatchAll</name>
         </rules>
     </decisions>
     <description>The default Condition Builder flow for the default ReportEvent Transaction Security Policy.</description>
@@ -72,18 +72,18 @@
     <startElementReference>ConditionBuilder</startElementReference>
     <status>Draft</status>
     <variables>
-        <name>EvaluationOutcome</name>
         <dataType>Boolean</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>true</isOutput>
+        <name>EvaluationOutcome</name>
     </variables>
     <variables>
-        <name>myVariable_myEvent</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
+        <name>myVariable_myEvent</name>
         <objectType>ReportEvent</objectType>
     </variables>
 </Flow>
